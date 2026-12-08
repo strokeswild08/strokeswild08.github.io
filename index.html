@@ -3,6 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    (function () {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("utm_source")) {
+        url.searchParams.delete("utm_source");
+        window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+      }
+    })();
+  </script>
   <meta name="description" content="Custom pixel art for indie games: character sprites, sprite animation, tilesets, environments and game UI. Explore Wild Strokes and discuss your project.">
   <link rel="canonical" href="https://strokeswild08.github.io/">
   <meta property="og:type" content="website">
